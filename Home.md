@@ -14,7 +14,29 @@ We think it is possible to make the system within the time constraints of this c
 
 ## Systems Used and Requirements
 
-This application will be accessible through most internet browsers; users will be able to access the application via a web browser on their computer or other similar device. C# will be used with ASP .NET Core and Blazor for the application, and SQL Server will be used for user, campaign, character, and game data storage. Development will be done with Visual Studio and source control and team collaboration will be done with GitHub. To use this application, the user will need to connect to the internet.
+This application will be accessible through most internet browsers; users will be able to access the application via a web browser on their computer or other similar device. React with TypeScript will be used for the frontend, Node.js with Express.js will be used for the backend, and PostgreSQL will be used for user, campaign, character, and game data storage. Development will be done with Visual Studio Code and source control and team collaboration will be done with GitHub. To use this application, the user will need to connect to the internet.
+
+## Tech Stack
+
+- Frontend (Client-Side)
+  - Framework/Library: React.js
+  - UI Styling: Bootstrap
+  - API Communication: Fetch API
+  - Type Checking: TypeScript
+- Backend (Server-Side)
+  - Runtime Environment: Node.js
+  - Web Framework: Express.js
+- Database Layer
+  - SQL Database: PostgreSQL
+- Version Control & Collaboration
+  - Version Control: Git + GitHub
+- Testing
+  - Unit Testing: Jest
+- Development Environment
+  - IDE/Editor: Visual Studio Code
+- Architecture & Communication
+  - System Architecture: Client/Server
+  - Real-Time Communication: Socket.IO
 
 ## Risks
 
