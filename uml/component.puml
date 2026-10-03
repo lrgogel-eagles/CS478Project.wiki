@@ -1,0 +1,67 @@
+@startuml component
+skinparam componentStyle uml2
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 50
+title Campaign Keeper - Component Diagram
+
+component "Web Client (React + TypeScript)" as client {
+  component "Auth Pages" as authUI
+  component "Campaign Pages" as campUI
+  component "Character Sheet" as charUI
+  component "Dice Roller" as diceUI
+  component "GM Dashboard" as gmUI
+  component "API Client" as apiClient
+  component "Socket Client" as sockClient
+}
+
+component "API Server (Node.js + Express)" as server {
+  portin " " as httpPort
+  portin " " as wsPort
+  component "Router + Auth Middleware" as router
+  component "Auth Service" as authSvc
+  component "Campaign Service" as campSvc
+  component "Character Service" as charSvc
+  component "Content Service\n(quests, NPCs, notes, calendar)" as contentSvc
+  component "Dice Service" as diceSvc
+  component "Realtime Gateway (Socket.IO)" as rt
+  component "Data Access (node-postgres)" as dao
+}
+
+database "PostgreSQL" as db
+
+interface "REST API /api/*" as REST
+interface "Live events (roll:new)" as WS
+interface "SQL" as SQL
+
+authUI -down-> apiClient
+campUI -down-> apiClient
+charUI -down-> apiClient
+gmUI -down-> apiClient
+diceUI -down-> apiClient
+diceUI -down-> sockClient
+
+apiClient -down-( REST
+sockClient -down-( WS
+REST -down- httpPort
+WS -down- wsPort
+
+httpPort --> router
+wsPort --> rt
+router --> authSvc
+router --> campSvc
+router --> charSvc
+router --> contentSvc
+router --> diceSvc
+diceSvc --> rt : broadcast roll
+
+authSvc --> dao
+campSvc --> dao
+charSvc --> dao
+contentSvc --> dao
+diceSvc --> dao
+
+dao -down-( SQL
+SQL -down- db
+@enduml

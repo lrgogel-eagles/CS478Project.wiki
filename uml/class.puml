@@ -1,0 +1,134 @@
+@startuml class
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 80
+skinparam ranksep 60
+hide empty members
+title Campaign Keeper - Class Diagram
+
+enum Role {
+  GM
+  PLAYER
+}
+
+enum QuestStatus {
+  OPEN
+  ACTIVE
+  COMPLETED
+  FAILED
+}
+
+class User {
+  - id : int
+  - email : string
+  - passwordHash : string
+  - displayName : string
+  + {static} register(email : string, password : string, name : string) : User
+  + login(password : string) : AuthToken
+  + getCampaigns() : Campaign[]
+}
+
+class Campaign {
+  - id : int
+  - name : string
+  - description : string
+  - inviteCode : string
+  + generateInviteCode() : string
+  + join(user : User, code : string) : Membership
+  + getGameMaster() : User
+  + getPlayers() : User[]
+}
+
+class Membership {
+  - role : Role
+  - joinedAt : Date
+  + isGameMaster() : boolean
+}
+
+class Character {
+  - id : int
+  - name : string
+  - race : string
+  - charClass : string
+  - level : int
+  - hitPoints : int
+  - abilityScores : Map<string, int>
+  - gold : int
+  + update(changes : CharacterInput) : void
+  + addItem(item : InventoryItem) : void
+  + removeItem(itemId : int) : void
+  + adjustGold(amount : int) : void
+}
+
+class InventoryItem {
+  - id : int
+  - name : string
+  - quantity : int
+  - weight : float
+  + changeQuantity(delta : int) : void
+}
+
+class Quest {
+  - id : int
+  - title : string
+  - description : string
+  - status : QuestStatus
+  - reward : string
+  + setStatus(status : QuestStatus) : void
+}
+
+class NPC {
+  - id : int
+  - name : string
+  - description : string
+  - location : string
+  - gmNotes : string
+  + viewFor(member : Membership) : NPC
+}
+
+class SessionNote {
+  - id : int
+  - title : string
+  - body : string
+  - sessionDate : Date
+  + edit(body : string) : void
+}
+
+class CalendarEvent {
+  - id : int
+  - title : string
+  - startsAt : DateTime
+  - endsAt : DateTime
+  + reschedule(start : DateTime, end : DateTime) : void
+}
+
+class DiceRoll {
+  - id : int
+  - expression : string
+  - results : int[]
+  - modifier : int
+  - total : int
+  - rolledAt : DateTime
+  + {static} roll(expression : string) : DiceRoll
+}
+
+User "1" -right- "0..*" Membership
+Membership "1..*" -right-* "1" Campaign
+Membership .up.> Role
+User "1" -down- "0..*" Character : plays >
+Campaign "1" *-down- "0..*" Character
+Character "1" *-down- "0..*" InventoryItem
+User "1" -down- "0..*" DiceRoll : rolls >
+Campaign "1" *-down- "0..*" DiceRoll
+User "1" -down- "0..*" SessionNote : writes >
+Campaign "1" *-down- "0..*" SessionNote
+Campaign "1" *-down- "0..*" CalendarEvent
+Campaign "1" *-down- "0..*" Quest
+Campaign "1" *-down- "0..*" NPC
+Quest "0..*" -right- "0..*" NPC : involves >
+Quest .down.> QuestStatus
+Character -[hidden]right- SessionNote
+SessionNote -[hidden]right- DiceRoll
+DiceRoll -[hidden]right- Quest
+@enduml
