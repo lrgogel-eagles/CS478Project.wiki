@@ -1,5 +1,3 @@
-# Design
-
 ## Component diagram
 
 ![Component diagram](uml/component.png)
