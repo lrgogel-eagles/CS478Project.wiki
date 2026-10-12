@@ -1,3 +1,39 @@
+## UI mockups
+
+These are mockups of the main pages we plan to build. They're rough, and the real pages will change once we start building them in React with Bootstrap. All the names, campaigns and rolls in them are made up.
+
+### Login
+
+![Login page](mockups/login.png)
+
+This is the first page you see. It has a tab for logging in and a tab for signing up, and signing up asks for a display name, email and password. You don't need an invite code to make an account. You join a campaign after you log in.
+
+### My campaigns
+
+![My campaigns page](mockups/campaigns.png)
+
+After logging in you land on a list of every campaign you're in. Each one shows your role, since the same person can be the GM in one campaign and a player in another. From here you can start a new campaign, which makes you its GM, or enter an invite code from a GM to join as a player. The "Coming up" box shows the next scheduled session from each campaign's calendar.
+
+### Character sheet
+
+![Character sheet page](mockups/character.png)
+
+This is a player's own character in one campaign. Basic stats, ability scores and gold are on the left and the inventory is on the right. The same tabs run along the top of every campaign page, so you can get to the quests, NPCs, session notes, calendar and dice roller from any of them.
+
+### Dice roller
+
+![Dice roller page](mockups/dice.png)
+
+You type a roll like `2d6+3` or click one of the dice buttons. The server rolls it, saves it, and sends it to everyone in the campaign over Socket.IO, so the roll feed on the right updates for the whole table without anyone refreshing. Your own rolls are highlighted in the feed.
+
+### GM dashboard
+
+![GM dashboard page](mockups/gm.png)
+
+The GM sees this page in place of a character sheet. It has the quests and their status, the NPCs, the invite code, who has joined, the next sessions and the last session note. Clicking "New code" replaces the invite code, and the old one stops working.
+
+The GM notes column only shows up for the GM. When a player opens the NPCs tab they get the same list without that column. That's what `NPC.viewFor` in the class diagram does.
+
 ## Component diagram
 
 ![Component diagram](uml/component.png)
